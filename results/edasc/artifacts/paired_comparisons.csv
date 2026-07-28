@@ -1,0 +1,11 @@
+target,reference,metric,better,paired_runs,mean_paired_delta,bootstrap_ci95_low,bootstrap_ci95_high
+edasc,rule-based,traffic_reduction_vs_fixed_pct,higher,10,-7.035837397333327,-7.242645798608763,-6.789244001336492
+edasc,rule-based,event_sample_coverage,higher,10,0.2848090277777778,0.256892361111111,0.31203125
+edasc,rule-based,episode_detection_rate,higher,10,0.75,0.75,0.75
+edasc,rule-based,f1,higher,10,0.2102171100624018,0.17731240971584436,0.2459134073830637
+edasc,rule-based,processing_time_p95_us,lower,10,343.82722999999964,279.9900799249998,416.4753849499992
+edasc,adaptive,traffic_reduction_vs_fixed_pct,higher,10,-2.3647692801403246,-2.497892228002244,-2.2319288800261736
+edasc,adaptive,event_sample_coverage,higher,10,0.20974358974358975,0.19,0.22961538461538464
+edasc,adaptive,episode_detection_rate,higher,10,0.16666666666666669,0.16666666666666669,0.16666666666666669
+edasc,adaptive,f1,higher,10,0.3694197001822439,0.3656678148127115,0.3731808032213294
+edasc,adaptive,processing_time_p95_us,lower,10,33.15512999999998,-4.964027549999908,78.79779287499977

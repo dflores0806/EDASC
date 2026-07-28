@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EDASC · Vineyard Control Room</title>
+
+  <style>
+    :root {
+      /* Light theme */
+      --bg0: #f6f7fb;
+      --bg1: #eef1f7;
+
+      --card: rgba(255, 255, 255, 0.78);
+      --card2: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.10);
+
+      --text: rgba(15, 23, 42, 0.92);
+      --muted: rgba(15, 23, 42, 0.70);
+      --muted2: rgba(15, 23, 42, 0.55);
+
+      --wine: #7b1536;
+      --grape: #5b2f92;
+      --leaf: #2aa876;
+      --gold: #f2c14e;
+      --danger: #ff4d4d;
+
+      --shadow: 0 18px 60px rgba(2, 6, 23, 0.10);
+      --radius: 18px;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 22px 18px 44px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background:
+        radial-gradient(18px 18px at 35% 30%, rgba(255, 255, 255, 0.22), transparent 60%),
+        radial-gradient(30px 22px at 60% 65%, rgba(255, 255, 255, 0.12), transparent 62%),
+        linear-gradient(135deg, rgba(123, 21, 54, 0.98), rgba(91, 47, 146, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo svg {
+      width: 26px;
+      height: 26px;
+      opacity: 0.94;
+      z-index: 1;
+    }
+
+    .logo:after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.13), transparent 55%);
+      transform: rotate(16deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.2px;
+      font-weight: 900;
+    }
+
+    .sub {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      max-width: 840px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 12px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .dot.good { background: var(--leaf); }
+    .dot.warn { background: var(--gold); }
+    .dot.bad { background: var(--danger); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+
+      backdrop-filter: blur(10px);
+    }
+
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.22px;
+      text-transform: uppercase;
+      color: rgba(15, 23, 42, 0.85);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    label { color: var(--muted); font-size: 12px; }
+    input[type="file"] { color: var(--muted); }
+
+    input[type="number"] {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      color: var(--text);
+      outline: none;
+      width: 120px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .06s ease, background .2s ease, border-color .2s ease;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 1.0);
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+
+    button.primary {
+      background: rgba(56, 179, 63, 0.1);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    button.stop {
+      background: rgba(242, 193, 78, 0.20);
+      border-color: rgba(242, 193, 78, 0.35);
+    }
+
+    button.danger {
+      background: rgba(255, 77, 77, 0.18);
+      border-color: rgba(255, 77, 77, 0.35);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .modePill { transition: all .25s ease; }
+    .modePill.L1 { box-shadow: 0 0 20px rgba(242, 193, 78, 0.35); }
+    .modePill.L2 { box-shadow: 0 0 24px rgba(255, 77, 77, 0.45); }
+
+    .risk.high { background: rgba(255, 77, 77, 0.10); }
+    .risk.med { background: rgba(242, 193, 78, 0.08); }
+
+    .flow {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.05);
+      margin-top: 10px;
+    }
+
+    .flow>div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(42, 168, 118, 0.0), rgba(42, 168, 118, 0.75), rgba(242, 193, 78, 0.60), rgba(255, 77, 77, 0.55));
+      transition: width 0.25s ease;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    .tiny { font-size: 11px; color: var(--muted2); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(15, 23, 42, 0.88);
+    }
+
+    /* KPIs */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .kpis { grid-template-columns: 1fr; } }
+
+    .kpi {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi:before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background:
+        radial-gradient(420px 160px at 15% 0%, rgba(123, 21, 54, 0.14), transparent 70%),
+        radial-gradient(380px 150px at 85% 15%, rgba(91, 47, 146, 0.14), transparent 70%);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .kpi .label {
+      position: relative;
+      color: var(--muted2);
+      font-size: 11px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .kpi .value {
+      position: relative;
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 900;
+      color: rgba(15, 23, 42, 0.92);
+      line-height: 1.1;
+    }
+
+    .kpi .subv {
+      position: relative;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .modePill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      font-weight: 900;
+      letter-spacing: 0.25px;
+      text-transform: uppercase;
+    }
+
+    .modePill.L0 { background: rgba(255, 255, 255, 0.06); }
+    .modePill.L1 { background: rgba(242, 193, 78, 0.14); border-color: rgba(242, 193, 78, 0.30); }
+    .modePill.L2 { background: rgba(255, 77, 77, 0.14); border-color: rgba(255, 77, 77, 0.30); }
+
+    /* Risk cards */
+    .risks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 980px) { .risks { grid-template-columns: 1fr; } }
+
+    .risk {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .riskTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .riskTitle {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.22px;
+      text-transform: uppercase;
+      color: rgba(15, 23, 42, 0.85);
+    }
+
+    .riskBadge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.70);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.18px;
+      text-transform: uppercase;
+    }
+
+    .riskBadge.low { color: rgba(42, 168, 118, 0.95); border-color: rgba(42, 168, 118, 0.35); background: rgba(42, 168, 118, 0.08); }
+    .riskBadge.med { color: rgba(242, 193, 78, 0.95); border-color: rgba(242, 193, 78, 0.35); background: rgba(242, 193, 78, 0.08); }
+    .riskBadge.high { color: rgba(255, 77, 77, 0.95); border-color: rgba(255, 77, 77, 0.35); background: rgba(255, 77, 77, 0.08); }
+
+    .riskVal {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 900;
+      color: rgba(15, 23, 42, 0.92);
+      margin-bottom: 6px;
+    }
+
+    .riskMsg { color: var(--muted); font-size: 12px; line-height: 1.35; }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      background: rgba(15, 23, 42, 0.04);
+      margin-top: 10px;
+    }
+
+    .bar>div {
+      height: 100%;
+      width: 0%;
+      transition: width .25s ease;
+      background: linear-gradient(90deg, rgba(42, 168, 118, 0.90), rgba(242, 193, 78, 0.90), rgba(255, 77, 77, 0.90));
+    }
+
+    /* Charts */
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 980px) { .charts { grid-template-columns: 1fr; } }
+
+    .chartCard {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .chartTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chartTitle {
+      font-size: 12px;
+      color: rgba(15, 23, 42, 0.85);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.22px;
+    }
+
+    .chartMeta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    canvas {
+      width: 100%;
+      height: 170px;
+      display: block;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+    }
+
+    /* Right column */
+    .sticky { position: sticky; top: 14px; }
+    @media (max-width: 980px) { .sticky { position: static; } }
+
+    pre {
+      margin: 0;
+      background: rgba(248, 250, 252, 0.98);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      color: rgba(15, 23, 42, 0.92);
+      border-radius: 14px;
+      padding: 12px;
+      overflow: auto;
+      max-height: 820px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="hero">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M14 7c1.1 0 2-.9 2-2 0-.4-.1-.7-.3-1l1.6-1.6" stroke="rgba(255,255,255,0.92)"
+              stroke-width="1.8" stroke-linecap="round" />
+            <path
+              d="M12 8c-1.7 0-3 1.3-3 3 0 1.1.6 2.1 1.5 2.6C9.6 14 9 15 9 16.1 9 17.7 10.3 19 12 19s3-1.3 3-2.9c0-1.1-.6-2.1-1.5-2.6.9-.5 1.5-1.5 1.5-2.6 0-1.7-1.3-3-3-3Z"
+              stroke="rgba(255,255,255,0.92)" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M9.5 11.5c-1.5-.4-3 .6-3.4 2.1-.4 1.6.6 3.2 2.2 3.6" stroke="rgba(255,255,255,0.72)"
+              stroke-width="1.6" stroke-linecap="round" />
+            <path d="M14.5 11.5c1.5-.4 3 .6 3.4 2.1.4 1.6-.6 3.2-2.2 3.6" stroke="rgba(255,255,255,0.72)"
+              stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1>EDASC · Vineyard Control Room</h1>
+          <div class="sub">
+            Upload a vineyard sensor CSV and replay it as a live stream. EDASC adapts stream fidelity (L0/L1/L2) and
+            escalates on risk events.
+            Charts and KPIs remain live even in L0 by using rolling features when raw samples are not transmitted.
+          </div>
+        </div>
+      </div>
+
+      <div class="badges">
+        <div class="badge"><span id="connDot" class="dot bad"></span><span id="connText">Connection: OFFLINE</span></div>
+        <div class="badge"><span id="runDot" class="dot warn"></span><span id="runText">Stream: STOPPED</span></div>
+        <div class="badge"><span class="dot"></span><span id="csvText">CSV: not loaded</span></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT -->
+      <div>
+        <div class="card">
+          <h2>Ingest & Playback</h2>
+
+          <div class="row">
+            <input id="file" type="file" accept=".csv" />
+            <button class="primary" id="uploadBtn">Upload CSV</button>
+            <span class="pill" id="uploadInfo">Awaiting CSV</span>
+          </div>
+
+          <div class="hint">
+            <div class="tiny">Expected columns:</div>
+            <div class="tiny">
+              <code>t_s, seq, airTempC, airRH, solarRad_Wm2, wind_mps, vpd_kPa, soilVWC, leafTempC, leafWetness</code>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <label>Playback speed (rows/sec)</label>
+            <input id="speed" type="number" min="0.1" step="0.1" value="1.0" />
+            <button class="primary" id="startBtn">Start</button>
+            <button class="stop" id="stopBtn">Stop</button>
+            <button id="resetBtn">Reset</button>
+            <button class="danger" id="clearLogsBtn">Clear logs</button>
+            <button id="exportCsvBtn">Export log CSV</button>
+            <button id="exportSummaryBtn">Export summary JSON</button>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <span class="pill" id="rxText">RX: idle</span>
+            <span class="pill" id="lastMsg">Last message: —</span>
+            <span class="pill" id="dataSource">Data source: —</span>
+          </div>
+
+          <div class="flow" title="Data flow indicator">
+            <div id="flowBar"></div>
+          </div>
+
+          <div class="hint">
+            <strong>Operational behavior:</strong> L0 reduces bandwidth (no raw + downsampled updates). L1/L2 include
+            raw records (higher fidelity).
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2>Live KPIs</h2>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="label">EDASC Mode</div>
+              <div class="value"><span id="modeBig" class="modePill L0">L0</span></div>
+              <div class="subv" id="modeNote">Low-fidelity monitoring</div>
+            </div>
+
+            <div class="kpi">
+              <div class="label">Risk Event</div>
+              <div class="value" id="eventBig">—</div>
+              <div class="subv" id="eventNote">No active alert</div>
+            </div>
+
+            <div class="kpi">
+              <div class="label">Soil VWC</div>
+              <div class="value" id="soilBig">—</div>
+              <div class="subv" id="soilNote">—</div>
+            </div>
+
+            <div class="kpi">
+              <div class="label">VPD (kPa)</div>
+              <div class="value" id="vpdBig">—</div>
+              <div class="subv" id="vpdNote">—</div>
+            </div>
+
+            <div class="kpi">
+              <div class="label">Air Temp</div>
+              <div class="value" id="tempBig">—</div>
+              <div class="subv" id="tempNote">—</div>
+            </div>
+
+            <div class="kpi">
+              <div class="label">Relative Humidity</div>
+              <div class="value" id="rhBig">—</div>
+              <div class="subv" id="rhNote">—</div>
+            </div>
+
+            <div class="kpi">
+              <div class="label">Solar Radiation</div>
+              <div class="value" id="radBig">—</div>
+              <div class="subv" id="radNote">—</div>
+            </div>
+
+            <div class="kpi">
+              <div class="label">Wind Speed</div>
+              <div class="value" id="windBig">—</div>
+              <div class="subv" id="windNote">—</div>
+            </div>
+          </div>
+
+          <div class="risks">
+            <div class="risk">
+              <div class="riskTop">
+                <div class="riskTitle">Water stress</div>
+                <div id="riskWaterBadge" class="riskBadge low">LOW</div>
+              </div>
+              <div class="riskVal" id="riskWaterVal">—</div>
+              <div class="riskMsg" id="riskWaterMsg">—</div>
+              <div class="bar">
+                <div id="riskWaterBar"></div>
+              </div>
+            </div>
+
+            <div class="risk">
+              <div class="riskTop">
+                <div class="riskTitle">Heat stress</div>
+                <div id="riskHeatBadge" class="riskBadge low">LOW</div>
+              </div>
+              <div class="riskVal" id="riskHeatVal">—</div>
+              <div class="riskMsg" id="riskHeatMsg">—</div>
+              <div class="bar">
+                <div id="riskHeatBar"></div>
+              </div>
+            </div>
+
+            <div class="risk">
+              <div class="riskTop">
+                <div class="riskTitle">Fungal risk</div>
+                <div id="riskFungalBadge" class="riskBadge low">LOW</div>
+              </div>
+              <div class="riskVal" id="riskFungalVal">—</div>
+              <div class="riskMsg" id="riskFungalMsg">—</div>
+              <div class="bar">
+                <div id="riskFungalBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hint">
+            Risk cards are computed from rolling features (preferred) and fallback to raw samples when features are not
+            available.
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2>Live Sensor Charts</h2>
+
+          <div class="charts">
+            <div class="chartCard">
+              <div class="chartTop">
+                <div class="chartTitle">Soil VWC (rolling)</div>
+                <div class="chartMeta" id="soilMeta">—</div>
+              </div>
+              <canvas id="soilChart" width="900" height="220"></canvas>
+            </div>
+
+            <div class="chartCard">
+              <div class="chartTop">
+                <div class="chartTitle">VPD (rolling)</div>
+                <div class="chartMeta" id="vpdMeta">—</div>
+              </div>
+              <canvas id="vpdChart" width="900" height="220"></canvas>
+            </div>
+
+            <div class="chartCard">
+              <div class="chartTop">
+                <div class="chartTitle">Air Temp (rolling)</div>
+                <div class="chartMeta" id="tempMeta">—</div>
+              </div>
+              <canvas id="tempChart" width="900" height="220"></canvas>
+            </div>
+
+            <div class="chartCard">
+              <div class="chartTop">
+                <div class="chartTitle">Relative Humidity (rolling)</div>
+                <div class="chartMeta" id="rhMeta">—</div>
+              </div>
+              <canvas id="rhChart" width="900" height="220"></canvas>
+            </div>
+
+            <div class="chartCard">
+              <div class="chartTop">
+                <div class="chartTitle">Solar Radiation (rolling)</div>
+                <div class="chartMeta" id="radMeta">—</div>
+              </div>
+              <canvas id="radChart" width="900" height="220"></canvas>
+            </div>
+
+            <div class="chartCard">
+              <div class="chartTop">
+                <div class="chartTitle">Wind Speed (rolling)</div>
+                <div class="chartMeta" id="windMeta">—</div>
+              </div>
+              <canvas id="windChart" width="900" height="220"></canvas>
+            </div>
+
+            <div class="chartCard">
+              <div class="chartTop">
+                <div class="chartTitle">Leaf Temp (rolling)</div>
+                <div class="chartMeta" id="leafTMeta">—</div>
+              </div>
+              <canvas id="leafTChart" width="900" height="220"></canvas>
+            </div>
+
+            <div class="chartCard">
+              <div class="chartTop">
+                <div class="chartTitle">Leaf Wetness (rolling)</div>
+                <div class="chartMeta" id="wetMeta">—</div>
+              </div>
+              <canvas id="wetChart" width="900" height="220"></canvas>
+            </div>
+          </div>
+
+          <div class="hint">
+            In L0, charts are fed by rolling features (means/max). In L1/L2, charts prefer raw samples. This preserves
+            “live” visibility without breaking multi-fidelity behavior.
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2>Control Parameters</h2>
+
+          <div class="row">
+            <label>window_s</label><input id="window_s" type="number" value="30">
+            <label>cooldown_s</label><input id="cooldown_s" type="number" value="30">
+            <label>burst_s</label><input id="burst_s" type="number" value="120">
+            <label>L0 emit every N</label><input id="l0_emit_every" type="number" value="5">
+            <button class="primary" id="applyCfgBtn">Apply</button>
+          </div>
+
+          <div class="row" style="margin-top:10px;">
+            <label>warning_vwc</label><input id="warning_vwc" type="number" step="0.01" value="0.20">
+            <label>critical_vwc</label><input id="critical_vwc" type="number" step="0.01" value="0.16">
+            <label>warning_vpd</label><input id="warning_vpd" type="number" step="0.01" value="0.65">
+            <label>critical_vpd</label><input id="critical_vpd" type="number" step="0.01" value="0.90">
+          </div>
+
+          <div class="hint">
+            <strong>Parameter guidance:</strong>
+            <ul style="margin:8px 0 0 18px; color: var(--muted);">
+              <li><code>window_s</code>: rolling feature window (shorter reacts faster, noisier).</li>
+              <li><code>cooldown_s</code>: prevents mode flapping on borderline conditions.</li>
+              <li><code>burst_s</code>: holds L2 after CRITICAL for a minimum time.</li>
+              <li><code>VWC/VPD</code> thresholds: operational boundaries (block-dependent).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="sticky">
+        <div class="card">
+          <h2>Live Payload (Debug)</h2>
+          <pre id="log">{}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Connection & streaming ----------
+    let es = null;
+    let connected = false;
+    let expectedRunning = false;
+    let lastDataTsMs = 0;
+    let reconnectTimer = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    function setConnUI(isConnected) {
+      connected = isConnected;
+      $("connDot").className = "dot " + (isConnected ? "good" : "bad");
+      $("connText").textContent = "Connection: " + (isConnected ? "ONLINE" : "OFFLINE");
+    }
+    function setRunUI(isRunning) {
+      $("runDot").className = "dot " + (isRunning ? "good" : "warn");
+      $("runText").textContent = "Stream: " + (isRunning ? "RUNNING" : "STOPPED");
+    }
+    function setCSVUI(text) { $("csvText").textContent = "CSV: " + text; }
+    function humanSince(ms) {
+      if (!ms) return "—";
+      const s = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+      if (s < 2) return "just now";
+      if (s < 60) return `${s}s ago`;
+      const m = Math.floor(s / 60);
+      return `${m}m ${s % 60}s ago`;
+    }
+
+    function scheduleReconnect(reason) {
+      if (reconnectTimer) return;
+      setConnUI(false);
+      $("rxText").textContent = "RX: reconnecting… (" + reason + ")";
+      reconnectTimer = setTimeout(() => {
+        reconnectTimer = null;
+        connectSSE(true);
+      }, 900);
+    }
+
+    function closeSSE() {
+      if (es) {
+        try { es.close(); } catch (e) { }
+        es = null;
+      }
+      setConnUI(false);
+    }
+
+    function connectSSE(force = false) {
+      if (es && !force) return;
+      closeSSE();
+      $("rxText").textContent = "RX: connecting…";
+
+      es = new EventSource("/stream");
+
+      es.onopen = () => {
+        setConnUI(true);
+        $("rxText").textContent = expectedRunning ? "RX: waiting for data…" : "RX: connected (STOPPED)";
+      };
+
+      es.addEventListener("status", (e) => {
+        const msg = JSON.parse(e.data || "{}");
+        if (msg.msg === "stream_ready") {
+          $("rxText").textContent = expectedRunning ? "RX: waiting for data…" : "RX: connected (STOPPED)";
+        }
+        if (msg.msg === "eof") {
+          expectedRunning = false;
+          setRunUI(false);
+          $("rxText").textContent = "RX: end of file (EOF)";
+        }
+        if (msg.msg === "reset_done") {
+          $("rxText").textContent = expectedRunning ? "RX: reset ok, waiting…" : "RX: reset ok (STOPPED)";
+        }
+      });
+
+      es.addEventListener("heartbeat", () => { /* keepalive */ });
+
+      es.addEventListener("data", (e) => {
+        lastDataTsMs = Date.now();
+        $("lastMsg").textContent = "Last message: " + humanSince(lastDataTsMs);
+        $("rxText").textContent = "RX: receiving data";
+        bumpFlow();
+
+        const payload = JSON.parse(e.data);
+        $("log").textContent = JSON.stringify(payload, null, 2);
+        updateDashboard(payload);
+      });
+
+      es.onerror = () => scheduleReconnect("stream error");
+    }
+
+    // ---------- Flow bar ----------
+    let flowLevel = 0;
+    function bumpFlow() { flowLevel = Math.min(100, flowLevel + 35); }
+    function decayFlow() {
+      flowLevel = Math.max(0, flowLevel - 6);
+      $("flowBar").style.width = flowLevel + "%";
+      requestAnimationFrame(decayFlow);
+    }
+
+    // ---------- Rolling buffers ----------
+    const MAX_POINTS = 220;
+    const buf = { soil: [], vpd: [], temp: [], rh: [], rad: [], wind: [], leafT: [], wet: [] };
+    function push(arr, x) {
+      if (!isFinite(x)) return;
+      arr.push(x);
+      if (arr.length > MAX_POINTS) arr.shift();
+    }
+
+    // ---------- Tiny helpers ----------
+    function num(v) { const x = Number(v); return isFinite(x) ? x : NaN; }
+    function fmt(v, d = 3) { return isFinite(v) ? v.toFixed(d) : "—"; }
+
+    function getThresholds() {
+      return {
+        warning_vwc: num($("warning_vwc").value),
+        critical_vwc: num($("critical_vwc").value),
+        warning_vpd: num($("warning_vpd").value),
+        critical_vpd: num($("critical_vpd").value),
+      };
+    }
+
+    // ---------- Charts (no external libs) ----------
+    function drawLineChart(canvasId, values, opts) {
+      const c = $(canvasId);
+      const ctx = c.getContext("2d");
+
+      const cssW = c.clientWidth || 900;
+      const cssH = c.clientHeight || 220;
+      const dpr = window.devicePixelRatio || 1;
+      if (c.width !== Math.floor(cssW * dpr) || c.height !== Math.floor(cssH * dpr)) {
+        c.width = Math.floor(cssW * dpr);
+        c.height = Math.floor(cssH * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // ✅ Light chart background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      // ✅ grid (soft gray)
+      ctx.strokeStyle = "rgba(0,0,0,0.08)";
+      ctx.lineWidth = 1;
+      const gridY = 4;
+      for (let i = 1; i < gridY; i++) {
+        const y = (cssH * i) / gridY;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke();
+      }
+
+      if (!values.length) {
+        ctx.fillStyle = "rgba(0,0,0,0.55)";
+        ctx.font = "12px " + getComputedStyle(document.body).fontFamily;
+        ctx.fillText("No data yet", 12, 22);
+        return;
+      }
+
+      let minV = (opts.min !== undefined) ? opts.min : Math.min(...values);
+      let maxV = (opts.max !== undefined) ? opts.max : Math.max(...values);
+      if (!isFinite(minV) || !isFinite(maxV) || (maxV - minV < 1e-9)) {
+        minV = 0; maxV = 1;
+      }
+      const padL = 10, padR = 10, padT = 10, padB = 16;
+      const w = cssW - padL - padR;
+      const h = cssH - padT - padB;
+
+      // line (keep original stroke)
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = opts.stroke || "rgba(242,193,78,0.95)";
+      ctx.beginPath();
+      for (let i = 0; i < values.length; i++) {
+        const x = padL + (i / (values.length - 1 || 1)) * w;
+        const y = padT + (1 - (values[i] - minV) / (maxV - minV)) * h;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // last point marker (same color as line)
+      const last = values[values.length - 1];
+      const lastX = padL + w;
+      const lastY = padT + (1 - (last - minV) / (maxV - minV)) * h;
+      ctx.fillStyle = opts.stroke || "rgba(242,193,78,0.95)";
+      ctx.beginPath(); ctx.arc(lastX, lastY, 3.2, 0, Math.PI * 2); ctx.fill();
+
+      // ✅ labels min/max (black/gray)
+      ctx.fillStyle = "rgba(0,0,0,0.65)";
+      ctx.font = "12px " + getComputedStyle(document.body).getPropertyValue("--mono").trim() || "12px monospace";
+      ctx.fillText(String(minV.toFixed((opts.decimals ?? 3))), 10, cssH - 6);
+      ctx.fillText(String(maxV.toFixed((opts.decimals ?? 3))), 10, 14);
+    }
+
+    function redrawCharts() {
+      drawLineChart("soilChart", buf.soil, { min: 0.05, max: 0.45, stroke: "rgba(42,168,118,0.95)", decimals: 3 });
+      drawLineChart("vpdChart", buf.vpd, { min: 0.0, max: 2.0, stroke: "rgba(242,193,78,0.95)", decimals: 3 });
+      drawLineChart("tempChart", buf.temp, { min: 0.0, max: 45.0, stroke: "rgba(255,255,255,0.92)", decimals: 1 });
+      drawLineChart("rhChart", buf.rh, { min: 0.0, max: 100.0, stroke: "rgba(180,210,255,0.92)", decimals: 1 });
+      drawLineChart("radChart", buf.rad, { min: 0.0, max: 1200.0, stroke: "rgba(255,220,150,0.92)", decimals: 0 });
+      drawLineChart("windChart", buf.wind, { min: 0.0, max: 12.0, stroke: "rgba(200,255,220,0.92)", decimals: 2 });
+      drawLineChart("leafTChart", buf.leafT, { min: 0.0, max: 55.0, stroke: "rgba(255,160,190,0.92)", decimals: 1 });
+      drawLineChart("wetChart", buf.wet, { min: 0.0, max: 1.0, stroke: "rgba(123,21,54,0.95)", decimals: 2 });
+    }
+
+    // ---------- Risk computation ----------
+    function setRisk(idPrefix, level, score01, headline, msg) {
+      const badge = $(idPrefix + "Badge");
+      const val = $(idPrefix + "Val");
+      const m = $(idPrefix + "Msg");
+      const bar = $(idPrefix + "Bar");
+
+      badge.className = "riskBadge " + (level === "HIGH" ? "high" : level === "MED" ? "med" : "low");
+      badge.textContent = level;
+      val.textContent = headline;
+      m.textContent = msg;
+      bar.style.width = Math.max(0, Math.min(100, Math.round(score01 * 100))) + "%";
+    }
+
+    // ---------- Dashboard update ----------
+    function modeNote(mode) {
+      if (mode === "L2") return "Critical burst monitoring (highest fidelity)";
+      if (mode === "L1") return "Escalated monitoring (raw + features)";
+      return "Low-fidelity monitoring (features, reduced bandwidth)";
+    }
+    function eventNote(event) {
+      if (event === "CRITICAL") return "Immediate escalation recommended (burst hold active)";
+      if (event === "WARNING") return "Increased supervision recommended";
+      if (event === "WARMUP") return "Warming up feature window";
+      return "No active alert";
+    }
+
+    function updateDashboard(payload) {
+      const ed = payload.edasc || {};
+      const mode = ed.mode || "L0";
+      const event = ed.event || "—";
+
+      $("modeBig").textContent = mode;
+      $("modeBig").className = "modePill " + mode;
+      $("modeNote").textContent = modeNote(mode);
+
+      $("eventBig").textContent = event;
+      $("eventNote").textContent = eventNote(event);
+
+      const feats = ed.features || null;
+      const sample = payload.sample || null;
+
+      let source = "—";
+      if (feats) source = "FEATURES (rolling window)";
+      else if (sample) source = "RAW (sample)";
+      $("dataSource").textContent = "Data source: " + source;
+
+      const airT = feats ? num(feats.airTempC_mean) : (sample ? num(sample.airTempC) : NaN);
+      const rh = feats ? num(feats.airRH_mean) : (sample ? num(sample.airRH) : NaN);
+      const rad = feats ? num(feats.solarRad_mean) : (sample ? num(sample.solarRad_Wm2) : NaN);
+      const wind = feats ? num(feats.wind_mean) : (sample ? num(sample.wind_mps) : NaN);
+      const vpd = feats ? num(feats.vpd_max) : (sample ? num(sample.vpd_kPa) : NaN);
+      const soil = feats ? num(feats.soilVWC_min) : (sample ? num(sample.soilVWC) : NaN);
+      const leafT = feats ? num(feats.leafTemp_mean) : (sample ? num(sample.leafTempC) : NaN);
+      const wet = feats ? num(feats.leafWet_max) : (sample ? num(sample.leafWetness) : NaN);
+
+      $("soilBig").textContent = fmt(soil, 3);
+      $("vpdBig").textContent = fmt(vpd, 3);
+      $("tempBig").textContent = isFinite(airT) ? airT.toFixed(2) + "°C" : "—";
+      $("rhBig").textContent = isFinite(rh) ? rh.toFixed(1) + "%" : "—";
+      $("radBig").textContent = isFinite(rad) ? rad.toFixed(0) + " W/m²" : "—";
+      $("windBig").textContent = isFinite(wind) ? wind.toFixed(2) + " m/s" : "—";
+
+      $("soilNote").textContent = feats ? "soilVWC_min (window)" : (sample ? `seq=${sample.seq}` : "—");
+      $("vpdNote").textContent = feats ? "vpd_max (window)" : "—";
+      $("tempNote").textContent = feats ? "airTemp_mean (window)" : "—";
+      $("rhNote").textContent = feats ? "RH_mean (window)" : "—";
+      $("radNote").textContent = feats ? "solarRad_mean (window)" : "—";
+      $("windNote").textContent = feats ? "wind_mean (window)" : "—";
+
+      $("soilMeta").textContent = feats ? `soilVWC_min=${fmt(soil, 3)}` : (sample ? `soilVWC=${fmt(soil, 3)}` : "—");
+      $("vpdMeta").textContent = feats ? `vpd_max=${fmt(vpd, 3)}` : (sample ? `vpd=${fmt(vpd, 3)}` : "—");
+      $("tempMeta").textContent = feats ? `mean=${isFinite(airT) ? airT.toFixed(2) : "—"}°C` : "—";
+      $("rhMeta").textContent = feats ? `mean=${isFinite(rh) ? rh.toFixed(1) : "—"}%` : "—";
+      $("radMeta").textContent = feats ? `mean=${isFinite(rad) ? rad.toFixed(0) : "—"} W/m²` : "—";
+      $("windMeta").textContent = feats ? `mean=${isFinite(wind) ? wind.toFixed(2) : "—"} m/s` : "—";
+      $("leafTMeta").textContent = feats ? `mean=${isFinite(leafT) ? leafT.toFixed(2) : "—"}°C` : "—";
+      $("wetMeta").textContent = feats ? `max=${fmt(wet, 2)}` : "—";
+
+      push(buf.soil, soil);
+      push(buf.vpd, vpd);
+      push(buf.temp, airT);
+      push(buf.rh, rh);
+      push(buf.rad, rad);
+      push(buf.wind, wind);
+      push(buf.leafT, leafT);
+      push(buf.wet, wet);
+
+      redrawCharts();
+
+      const th = getThresholds();
+
+      let waterScore = NaN;
+      if (isFinite(soil) && isFinite(th.warning_vwc) && isFinite(th.critical_vwc)) {
+        if (soil >= th.warning_vwc) waterScore = 0.15;
+        else if (soil <= th.critical_vwc) waterScore = 0.95;
+        else {
+          const t = (th.warning_vwc - soil) / Math.max(1e-9, (th.warning_vwc - th.critical_vwc));
+          waterScore = 0.15 + 0.80 * Math.max(0, Math.min(1, t));
+        }
+      }
+      const waterLevel = (waterScore >= 0.75) ? "HIGH" : (waterScore >= 0.45) ? "MED" : "LOW";
+      const waterHeadline = isFinite(soil) ? `soilVWC_min = ${soil.toFixed(3)}` : "soilVWC_min = —";
+      const waterMsg = (waterLevel === "HIGH") ? "Severe water stress likely. Consider immediate irrigation check."
+        : (waterLevel === "MED") ? "Moderate water stress. Increase monitoring / evaluate irrigation schedule."
+          : "Water status within expected range.";
+      setRisk("riskWater", waterLevel, isFinite(waterScore) ? waterScore : 0, waterHeadline, waterMsg);
+
+      let heatScore = 0;
+      if (isFinite(vpd) && isFinite(th.warning_vpd) && isFinite(th.critical_vpd)) {
+        if (vpd <= th.warning_vpd) heatScore = 0.18;
+        else if (vpd >= th.critical_vpd) heatScore = 0.92;
+        else {
+          const t = (vpd - th.warning_vpd) / Math.max(1e-9, (th.critical_vpd - th.warning_vpd));
+          heatScore = 0.18 + 0.74 * Math.max(0, Math.min(1, t));
+        }
+      }
+      if (isFinite(airT)) {
+        if (airT > 35) heatScore = Math.min(1, heatScore + 0.10);
+        else if (airT > 30) heatScore = Math.min(1, heatScore + 0.05);
+      }
+      const heatLevel = (heatScore >= 0.75) ? "HIGH" : (heatScore >= 0.45) ? "MED" : "LOW";
+      const heatHeadline = isFinite(vpd) ? `vpd_max = ${vpd.toFixed(3)} kPa` : "vpd_max = —";
+      const heatMsg = (heatLevel === "HIGH") ? "High atmospheric demand. Shade/irrigation timing may be needed."
+        : (heatLevel === "MED") ? "Elevated demand. Monitor canopy temperature and water availability."
+          : "Heat stress risk is low.";
+      setRisk("riskHeat", heatLevel, heatScore, heatHeadline, heatMsg);
+
+      let fungalScore = 0;
+      if (isFinite(wet)) fungalScore += Math.max(0, Math.min(1, wet)) * 0.65;
+      if (isFinite(rh)) fungalScore += Math.max(0, Math.min(1, (rh - 75) / 25)) * 0.35;
+      fungalScore = Math.max(0, Math.min(1, fungalScore));
+      const fungalLevel = (fungalScore >= 0.72) ? "HIGH" : (fungalScore >= 0.40) ? "MED" : "LOW";
+      const fungalHeadline = `leafWet = ${isFinite(wet) ? wet.toFixed(2) : "—"}, RH = ${isFinite(rh) ? rh.toFixed(0) + "%" : "—"}`;
+      const fungalMsg = (fungalLevel === "HIGH") ? "Prolonged wetness/humidity. Increase disease scouting frequency."
+        : (fungalLevel === "MED") ? "Conditions may favor fungal pressure. Track leaf wetness trends."
+          : "Low fungal pressure conditions.";
+      setRisk("riskFungal", fungalLevel, fungalScore, fungalHeadline, fungalMsg);
+    }
+
+    // ---------- Actions ----------
+    async function uploadCSV() {
+      const f = $("file");
+      if (!f.files.length) return alert("Select a CSV file first.");
+      const fd = new FormData();
+      fd.append("file", f.files[0]);
+
+      const res = await fetch("/upload", { method: "POST", body: fd });
+      const js = await res.json();
+      if (!res.ok) return alert(js.detail || "Upload failed.");
+
+      $("uploadInfo").textContent = `Loaded: ${js.rows} rows`;
+      setCSVUI(`${js.rows} rows`);
+      connectSSE(true);
+    }
+
+    async function start() {
+      const sp = parseFloat($("speed").value || "1.0");
+      const res = await fetch(`/control/start?speed=${encodeURIComponent(sp)}`, { method: "POST" });
+      if (!res.ok) {
+        const js = await res.json().catch(() => ({}));
+        alert(js.detail || "Start failed.");
+        return;
+      }
+      expectedRunning = true;
+      setRunUI(true);
+      $("rxText").textContent = "RX: waiting for data…";
+      connectSSE(true);
+    }
+
+    async function stop() {
+      await fetch(`/control/stop`, { method: "POST" });
+      expectedRunning = false;
+      setRunUI(false);
+      $("rxText").textContent = connected ? "RX: connected (STOPPED)" : "RX: STOPPED (offline)";
+    }
+
+    async function reset() {
+      await fetch(`/control/reset`, { method: "POST" });
+      $("rxText").textContent = expectedRunning ? "RX: reset requested…" : "RX: reset requested (STOPPED)";
+    }
+
+    async function clearLogs() {
+      await fetch("/control/clear_logs", { method: "POST" });
+      alert("Logs cleared.");
+    }
+
+    async function applyCfg() {
+      const cfg = {
+        window_s: parseInt($("window_s").value, 10),
+        cooldown_s: parseInt($("cooldown_s").value, 10),
+        burst_s: parseInt($("burst_s").value, 10),
+        l0_emit_every: parseInt($("l0_emit_every").value, 10),
+        warning_vwc: parseFloat($("warning_vwc").value),
+        critical_vwc: parseFloat($("critical_vwc").value),
+        warning_vpd: parseFloat($("warning_vpd").value),
+        critical_vpd: parseFloat($("critical_vpd").value),
+      };
+      const res = await fetch("/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cfg)
+      });
+      const js = await res.json().catch(() => ({}));
+      if (!res.ok) return alert(js.detail || "Config update failed.");
+      alert("Parameters applied.");
+    }
+
+    // ---------- Ticks ----------
+    function tick() {
+      $("lastMsg").textContent = "Last message: " + humanSince(lastDataTsMs);
+      if (expectedRunning && connected) {
+        const silent = lastDataTsMs ? (Date.now() - lastDataTsMs) > 3500 : true;
+        if (silent) { $("rxText").textContent = "RX: no data (STOP/EOF?)"; }
+      } else if (!expectedRunning && connected) {
+        $("rxText").textContent = "RX: connected (STOPPED)";
+      }
+      setTimeout(tick, 1000);
+    }
+
+    // ---------- Bind ----------
+    $("uploadBtn").onclick = uploadCSV;
+    $("startBtn").onclick = start;
+    $("stopBtn").onclick = stop;
+    $("resetBtn").onclick = reset;
+    $("clearLogsBtn").onclick = clearLogs;
+    $("applyCfgBtn").onclick = applyCfg;
+    $("exportCsvBtn").onclick = () => window.open("/export/log.csv", "_blank");
+    $("exportSummaryBtn").onclick = () => window.open("/export/summary.json", "_blank");
+
+    // ---------- Boot ----------
+    setRunUI(false);
+    setConnUI(false);
+    setCSVUI("not loaded");
+    $("rxText").textContent = "RX: idle";
+    $("lastMsg").textContent = "Last message: —";
+    $("dataSource").textContent = "Data source: —";
+
+    connectSSE(true);
+    redrawCharts();
+    decayFlow();
+    tick();
+  </script>
+</body>
+
+</html>

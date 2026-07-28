@@ -1,0 +1,15 @@
+{
+  "controllers": [
+    "rule-based",
+    "edasc"
+  ],
+  "stream_counts": [
+    1,
+    10,
+    50,
+    100
+  ],
+  "repetitions": 3,
+  "memory_samples_per_stream": 600,
+  "note": "Streams are independent controller instances replayed sequentially and interleaved on one simulation process. Throughput uses the full trace. Traced heap uses the first memory_samples samples, sufficient to fill the default 600-sample drift reference."
+}

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Main comparison across event scenarios. Values are means and 95\% confidence intervals across paired seeds.}
+\label{tab:main_comparison}
+\begin{tabular}{lrrrrrr}
+\toprule
+Strategy & Traffic reduction (\%) & Event coverage (\%) & Episode target (\%) & F1 (\%) & Processing p95 ($\mu$s) & Peak heap (MiB) \\
+\midrule
+Fixed L2 & 0.00 $\pm$ 0.00 & 100.00 $\pm$ 0.00 & 100.00 $\pm$ 0.00 & -- & 70.77 $\pm$ 6.46 & 4.29 $\pm$ 0.00 \\
+Periodic-5 & 79.93 $\pm$ 0.00 & 20.00 $\pm$ 0.01 & 100.00 $\pm$ 0.00 & -- & 67.35 $\pm$ 4.81 & 4.29 $\pm$ 0.00 \\
+Rule-based & 82.97 $\pm$ 0.00 & 25.00 $\pm$ 0.00 & 25.00 $\pm$ 0.00 & 40.63 $\pm$ 0.00 & 72.87 $\pm$ 9.44 & 4.21 $\pm$ 0.00 \\
+Adaptive & 78.08 $\pm$ 0.40 & 32.51 $\pm$ 4.06 & 79.58 $\pm$ 3.74 & 24.70 $\pm$ 3.53 & 383.54 $\pm$ 64.57 & 6.43 $\pm$ 0.00 \\
+EDASC & 75.12 $\pm$ 0.30 & 53.48 $\pm$ 2.98 & 96.25 $\pm$ 3.74 & 61.65 $\pm$ 3.67 & 416.70 $\pm$ 76.53 & 6.43 $\pm$ 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

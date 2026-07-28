@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{One-component-at-a-time ablation results.}
+\label{tab:ablation}
+\begin{tabular}{lrrrrr}
+\toprule
+Variant & Traffic reduction (\%) & Recall (\%) & F1 (\%) & Episodes (\%) & Target reached (\%) \\
+\midrule
+Rules only & 82.97 $\pm$ 0.00 & 50.00 $\pm$ 0.00 & 40.63 $\pm$ 0.00 & 25.00 $\pm$ 0.00 & 25.00 $\pm$ 0.00 \\
+Anomaly only & 80.09 $\pm$ 0.48 & 16.94 $\pm$ 3.14 & 25.77 $\pm$ 3.61 & 83.33 $\pm$ 0.00 & 79.58 $\pm$ 3.74 \\
+Anomaly + drift & 78.08 $\pm$ 0.40 & 17.99 $\pm$ 3.29 & 24.70 $\pm$ 3.53 & 83.33 $\pm$ 0.00 & 79.58 $\pm$ 3.74 \\
+EDASC & 75.12 $\pm$ 0.30 & 66.22 $\pm$ 3.40 & 61.65 $\pm$ 3.67 & 100.00 $\pm$ 0.00 & 96.25 $\pm$ 3.74 \\
+\bottomrule
+\end{tabular}
+\end{table}

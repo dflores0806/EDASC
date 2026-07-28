@@ -1,0 +1,1 @@
+{"samples":3663,"sent_msgs":2682,"total_bytes_sent":2036309,"mode_counts":{"L2":2021,"L0":1229,"L1":413},"event_counts":{"NORMAL":2011,"WARNING":943,"CRITICAL":699,"WARMUP":10},"bytes_by_mode":{"L0":139604,"L1":317164,"L2":1579541},"mode_transitions":176}

@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Sequential interleaved multi-stream scalability.}
+\label{tab:scalability}
+\begin{tabular}{lrrrr}
+\toprule
+Strategy & Streams & Throughput (samples/s) & Time/sample ($\mu$s) & Peak heap (MiB) \\
+\midrule
+EDASC & 1 & 4311.42 $\pm$ 356.16 & 232.74 $\pm$ 18.47 & 0.09 $\pm$ 0.00 \\
+EDASC & 10 & 4275.66 $\pm$ 215.28 & 234.20 $\pm$ 12.10 & 0.61 $\pm$ 0.00 \\
+EDASC & 50 & 4373.14 $\pm$ 141.10 & 228.79 $\pm$ 7.26 & 2.93 $\pm$ 0.00 \\
+EDASC & 100 & 4316.52 $\pm$ 68.80 & 231.70 $\pm$ 3.70 & 5.83 $\pm$ 0.00 \\
+Rule-based & 1 & 17465.53 $\pm$ 1287.45 & 57.42 $\pm$ 4.37 & 0.01 $\pm$ 0.00 \\
+Rule-based & 10 & 17622.36 $\pm$ 215.65 & 56.75 $\pm$ 0.69 & 0.09 $\pm$ 0.00 \\
+Rule-based & 50 & 17015.86 $\pm$ 192.24 & 58.77 $\pm$ 0.66 & 0.44 $\pm$ 0.00 \\
+Rule-based & 100 & 15723.43 $\pm$ 414.71 & 63.62 $\pm$ 1.68 & 0.87 $\pm$ 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
